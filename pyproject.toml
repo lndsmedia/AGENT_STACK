@@ -64,7 +64,7 @@ rag = [
     "chromadb>=0.5",
 ]
 server = [
-    "fastapi>=0.110",
+    "fastapi>=0.136.3",
     "uvicorn>=0.27",
 ]
 trash = [
@@ -79,7 +79,7 @@ all = [
     "anthropic>=0.40",
     "sentence-transformers>=3.0",
     "chromadb>=0.5",
-    "fastapi>=0.110",
+    "fastapi>=0.136.3",
     "uvicorn>=0.27",
     "send2trash>=1.8",
 ]
