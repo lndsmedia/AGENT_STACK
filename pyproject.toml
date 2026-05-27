@@ -90,7 +90,7 @@ dev = [
     "black>=24.0",
     "mypy>=1.10",
     "build>=1.2",
-    "pre-commit>=3.7",
+    "pre-commit>=4.6.0",
 ]
 
 [project.urls]
