@@ -21,7 +21,7 @@ mlx-vlm>=0.1
 
 # RAG / embeddings
 sentence-transformers>=3.0
-chromadb>=0.5
+chromadb>=1.5.9
 
 # Optional cloud backend
 anthropic>=0.40

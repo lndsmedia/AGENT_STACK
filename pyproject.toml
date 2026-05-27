@@ -61,7 +61,7 @@ anthropic = [
 ]
 rag = [
     "sentence-transformers>=3.0",
-    "chromadb>=0.5",
+    "chromadb>=1.5.9",
 ]
 server = [
     "fastapi>=0.110",
@@ -78,7 +78,7 @@ all = [
     "openai>=1.40",
     "anthropic>=0.40",
     "sentence-transformers>=3.0",
-    "chromadb>=0.5",
+    "chromadb>=1.5.9",
     "fastapi>=0.110",
     "uvicorn>=0.27",
     "send2trash>=1.8",
