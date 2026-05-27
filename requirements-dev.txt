@@ -1,0 +1,10 @@
+-r requirements.txt
+
+# Development tooling
+pytest>=8.0
+pytest-mock>=3.12
+ruff>=0.5
+black>=24.0
+mypy>=1.10
+build>=1.2
+pre-commit>=3.7

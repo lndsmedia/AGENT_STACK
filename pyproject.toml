@@ -1,0 +1,179 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentstack"
+version = "0.3.0"
+description = "AgentStack — stack your own local AI. A local orchestration platform that routes tasks to specialist models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "The AgentStack Contributors" },
+]
+maintainers = [
+    { name = "lndsmedia" },
+]
+keywords = [
+    "ai",
+    "llm",
+    "local-ai",
+    "orchestration",
+    "mlx",
+    "ollama",
+    "tui",
+    "textual",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "textual>=0.50.0",
+    "rich>=13.0",
+    "python-dotenv>=1.0",
+    "typing-extensions>=4.5",
+]
+
+[project.optional-dependencies]
+mlx = [
+    "mlx>=0.18",
+    "mlx-lm>=0.20",
+    "mlx-vlm>=0.1",
+]
+ollama = [
+    "ollama>=0.3",
+]
+openai = [
+    "openai>=1.40",
+]
+anthropic = [
+    "anthropic>=0.40",
+]
+rag = [
+    "sentence-transformers>=3.0",
+    "chromadb>=0.5",
+]
+server = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+]
+trash = [
+    "send2trash>=1.8",
+]
+all = [
+    "mlx>=0.18",
+    "mlx-lm>=0.20",
+    "mlx-vlm>=0.1",
+    "ollama>=0.3",
+    "openai>=1.40",
+    "anthropic>=0.40",
+    "sentence-transformers>=3.0",
+    "chromadb>=0.5",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "send2trash>=1.8",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.12",
+    "ruff>=0.5",
+    "black>=24.0",
+    "mypy>=1.10",
+    "build>=1.2",
+    "pre-commit>=3.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/lndsmedia/AI_STACK"
+Issues = "https://github.com/lndsmedia/AI_STACK/issues"
+Source = "https://github.com/lndsmedia/AI_STACK"
+
+[project.scripts]
+agentstack = "src.main:main"
+agentstack-cli = "src.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [
+    ".venv",
+    "venv",
+    "build",
+    "dist",
+    ".eggs",
+    "*.egg-info",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "ARG", # flake8-unused-arguments
+    "RET", # flake8-return
+    "RUF", # ruff-specific rules
+]
+ignore = [
+    "E501",  # Line too long — let black handle wrapping.
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]                 # Unused imports are fine in package __init__.py files.
+"tests/**" = ["ARG", "B"]                # Tests can have unused args (fixtures) and broader patterns.
+
+[tool.ruff.lint.isort]
+known-first-party = ["agentstack"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+ignore_missing_imports = true
+disallow_untyped_defs = false
+warn_redundant_casts = true
+warn_unused_configs = true
+show_error_codes = true
+pretty = true
+files = ["src"]
+
+# MLX and friends ship no type stubs; silence them explicitly in addition
+# to the global ignore_missing_imports above so intent is clear.
+[[tool.mypy.overrides]]
+module = ["mlx.*", "mlx_vlm.*", "mlx_lm.*"]
+ignore_missing_imports = true
+
+# Tests can be looser.
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+check_untyped_defs = false

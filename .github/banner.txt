@@ -1,0 +1,15 @@
++============================================================================+
+|                                                                            |
+|         A   GGG  EEE N   N TTTTT     SSSS TTTTT  AAA   CCC K   K           |
+|        A A G     E   NN  N   T       S      T   A A  C    K  K            |
+|       AAAAA G  G EEE N N N   T       SSSS   T   AAAAA C    KKK            |
+|      A   A  G  G E   N  NN   T          S   T   A   A C    K  K           |
+|     A     A  GGG EEE N   N   T       SSSS   T   A   A  CCC K   K          |
+|                                                                            |
+|                    A local stack of AI specialists                         |
+|                                                                            |
+|   Local-first AI orchestration. Routes each request to the right           |
+|   specialist - brain, coder, vision, retrieval - all on your machine.      |
+|                                                                            |
+|   github.com/lndsmedia/AI_STACK    |    pip install agentstack             |
++============================================================================+

@@ -1,0 +1,97 @@
+# ─── Python ─────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyi
+.Python
+*.egg
+*.egg-info/
+*.eggs/
+.eggs/
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+.installed.cfg
+MANIFEST
+
+# ─── Virtual environments ───────────────────────────────────────────────────
+venv/
+env/
+.venv/
+.env-*/
+venv_*/
+
+# ─── Environment / secrets ──────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── AgentStack runtime state ─────────────────────────────────────────────────────
+logs/
+data/
+agentstack-workspace/
+.agentstack/
+.agentstack_trash/
+*.jsonl
+local_settings.py
+
+# ─── Vector store / embeddings cache ────────────────────────────────────────
+chromadb/
+chroma/
+.chromadb/
+*.bin
+*.safetensors
+*.npy
+*.npz
+
+# ─── Test / build outputs ───────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.hypothesis/
+
+# ─── IDE / editor ───────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmproj
+.project
+.pydevproject
+.spyderproject
+.spyproject
+
+# ─── OS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ─── Model weights / caches (large) ─────────────────────────────────────────
+models/
+.cache/
+.huggingface/
+checkpoints/
+
+# ─── Jupyter ────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ─── Misc local scratch ─────────────────────────────────────────────────────
+scratch/
+tmp/
+*.local.*
+*.scratch.*

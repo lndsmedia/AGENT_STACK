@@ -1,0 +1,30 @@
+# AgentStack — runtime dependencies for an Apple Silicon (MLX) workstation.
+#
+# This file is a convenience for `pip install -r requirements.txt`. The
+# recommended install path is:
+#
+#     pip install -e .[all]
+#
+# which uses the canonical dependency declarations in pyproject.toml.
+# Use this file only if you specifically want the MLX-flavored runtime
+# without the dev tooling or the optional HTTP server extras.
+
+# Core (always required)
+textual>=0.50.0
+rich>=13.0
+python-dotenv>=1.0
+
+# Default backend — MLX (Apple Silicon only)
+mlx>=0.18
+mlx-lm>=0.20
+mlx-vlm>=0.1
+
+# RAG / embeddings
+sentence-transformers>=3.0
+chromadb>=0.5
+
+# Optional cloud backend
+anthropic>=0.40
+
+# Cross-platform recycle bin for safe file deletion
+send2trash>=1.8

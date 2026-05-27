@@ -1,0 +1,76 @@
+name: Feature request
+description: Suggest a new feature or enhancement for AgentStack.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an idea! Please describe the feature and the
+        problem it would solve so we can evaluate it.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What problem are you trying to solve? Why does it matter?
+      placeholder: "Today, I can't ... which makes it hard to ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the feature you'd like. Be as concrete as you can — APIs, CLI flags, config keys, UI changes, etc.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds you've tried, or other designs you considered and rejected.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which area does this affect?
+      multiple: true
+      options:
+        - orchestrator
+        - router
+        - modes
+        - context
+        - logger
+        - ingest
+        - tui
+        - cli
+        - models
+        - tools
+        - backends
+        - plugins
+        - docs
+        - other
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Screenshots, links, related issues, prior art in other projects, etc.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues and this is not a duplicate.
+          required: true
+        - label: I am willing to help discuss / refine this proposal.
+          required: false

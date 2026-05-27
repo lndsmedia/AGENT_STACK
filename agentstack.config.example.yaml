@@ -1,0 +1,144 @@
+# =============================================================================
+# AgentStack configuration — example
+# =============================================================================
+#
+# Copy this file to `agentstack.config.yaml` (in the same directory you run
+# AgentStack from, or in `~/.agentstack/config.yaml`) and edit to taste.
+#
+# Loader resolution order (lowest priority -> highest):
+#   1. This YAML file
+#   2. Environment variables  (e.g. AGENTSTACK_BACKEND, ANTHROPIC_API_KEY)
+#   3. Explicit overrides passed by Python callers
+#
+# All keys below are OPTIONAL — every value shown is the built-in default.
+# Comment out or delete anything you don't want to override.
+#
+# PyYAML must be installed for this file to be picked up:
+#
+#     pip install pyyaml
+#
+# Without PyYAML the loader silently falls back to environment variables.
+# -----------------------------------------------------------------------------
+
+# Schema version. Reserved for future migrations. Always 1 for now.
+version: 1
+
+
+# -----------------------------------------------------------------------------
+# Backend selection
+# -----------------------------------------------------------------------------
+# Which inference backend to use.
+#
+#   mlx      — Apple Silicon, on-device. Requires mlx-lm + macOS + 16GB+ RAM.
+#   ollama   — Talk to a local Ollama server (http://localhost:11434).
+#   openai   — Any OpenAI-compatible HTTP endpoint (incl. vLLM, LM Studio, etc.).
+#   auto     — Pick the first backend that works, in the order above.
+#
+# Env override: AGENTSTACK_BACKEND
+backend: mlx
+
+
+# -----------------------------------------------------------------------------
+# Filesystem layout
+# -----------------------------------------------------------------------------
+# Sandbox root the agent is allowed to read/write inside. The agent CANNOT
+# touch files outside this directory. Use `~` for your home directory.
+#
+# Env override: AGENTSTACK_WORKSPACE
+workspace: ~/agentstack-workspace
+
+# Directory for AgentStack's structured JSONL logs. Created if missing.
+# Relative paths are resolved against the directory you launched from.
+#
+# Env override: AGENTSTACK_LOG_DIR
+log_dir: ./logs
+
+
+# -----------------------------------------------------------------------------
+# Model "slots" — which model fills each role
+# -----------------------------------------------------------------------------
+# AgentStack routes each task to a specialist model. Override the model id
+# for any slot to swap implementations (e.g. point `brain` at a smaller model
+# on a memory-constrained machine).
+#
+# `memory_gb` is informational — it lets the loader print warnings if the
+# combined footprint exceeds your machine's unified memory.
+slots:
+  brain:
+    model: mlx-community/GLM-4-32B-0414-4bit
+    memory_gb: 18
+  coder:
+    model: mlx-community/Qwen3.6-35B-A3B-4bit
+    memory_gb: 18
+  vision:
+    model: Qwen/Qwen2.5-VL-3B-Instruct
+    memory_gb: 3
+  retrieval:
+    model: BAAI/bge-m3
+    memory_gb: 2
+
+
+# -----------------------------------------------------------------------------
+# Hosted-API safety net  (a.k.a. "cloud fallback")
+# -----------------------------------------------------------------------------
+# When a local slot's primary model fails repeatedly, AgentStack can hand the
+# prompt off to a hosted API for a single recovery attempt. Disable this if
+# you want a strictly air-gapped install.
+#
+# Provider options:
+#   anthropic — Anthropic SDK. Requires ANTHROPIC_API_KEY in the env.
+#   openai    — OpenAI SDK. Requires OPENAI_API_KEY in the env, and
+#               optionally OPENAI_BASE_URL to target any OpenAI-compatible
+#               provider (OpenAI, Groq, Together, DeepSeek, Mistral,
+#               LM Studio, vLLM, llama.cpp, ...).
+#
+# API keys are NOT stored here — set them via env vars or a .env file.
+#
+# Note: this is the SAFETY NET, not the only way to use APIs. Any slot in
+# `slots:` above can be set to use the OpenAI-compatible backend directly,
+# in which case the API model is the slot's *primary* model and chains with
+# the other slots normally — it isn't a "fallback" at all.
+fallback:
+  enabled: true
+  provider: anthropic        # "anthropic" or "openai"
+  model: claude-sonnet-4-6   # any model id supported by the chosen provider
+  max_tokens: 2048
+
+
+# -----------------------------------------------------------------------------
+# Router thresholds
+# -----------------------------------------------------------------------------
+# `min_confidence` — below this score the router defers to the "brain" slot.
+# `ambiguity_threshold` — the router asks the brain to disambiguate when
+#                         the top two task types differ by less than this.
+router:
+  min_confidence: 0.15
+  ambiguity_threshold: 0.3
+
+
+# -----------------------------------------------------------------------------
+# HTTP server (only used when running `agentstack serve`)
+# -----------------------------------------------------------------------------
+# Bind address & port for the optional REST API.
+#
+# `cors_origins` is a list of origins allowed by the CORS middleware. Use
+# `["*"]` to allow everything (NOT recommended outside development).
+#
+# Env overrides:
+#   AGENTSTACK_API_TOKEN     — optional bearer token gating the API
+#   AGENTSTACK_CORS_ORIGINS  — comma-separated origins (overrides cors_origins)
+server:
+  host: 127.0.0.1
+  port: 8000
+  cors_origins:
+    - http://localhost:3000
+
+
+# -----------------------------------------------------------------------------
+# Logging
+# -----------------------------------------------------------------------------
+# `format` — `json` (one JSON object per line, machine-readable) or `text`.
+logging:
+  format: json
+  to_file: true
+  to_console: true

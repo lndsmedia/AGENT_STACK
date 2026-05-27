@@ -1,0 +1,68 @@
+# Keep the build context lean. Anything listed here is excluded from the
+# tarball Docker streams to the daemon, which speeds up builds and prevents
+# accidental secret leakage.
+
+# VCS metadata
+.git
+.gitignore
+.gitattributes
+.github/
+
+# Python virtual environments
+.venv
+venv
+env
+
+# Python bytecode and packaging artefacts
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Test and lint caches -- not needed at runtime
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Source trees we don't need in the image
+tests/
+examples/
+docs/
+
+# Markdown files everywhere except the top-level README the install reads.
+# Patterns are processed top-down, so the bang must come after the exclude.
+*.md
+!README.md
+
+# Misc TOML configs at root we don't want shipped (keep pyproject.toml).
+*.toml
+!pyproject.toml
+
+# Local runtime state
+logs/
+data/
+workspace/
+
+# Editor and OS junk
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environment files -- never bake secrets into the image.
+.env
+.env.*
+
+# Docker artefacts (avoid recursive context)
+Dockerfile
+docker-compose.yml
+.dockerignore
