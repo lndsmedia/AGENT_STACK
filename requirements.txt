@@ -11,7 +11,7 @@
 
 # Core (always required)
 textual>=0.50.0
-rich>=13.0
+rich>=15.0.0
 python-dotenv>=1.0
 
 # Default backend — MLX (Apple Silicon only)
